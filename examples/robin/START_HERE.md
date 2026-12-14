@@ -76,7 +76,7 @@ on theirs. This is recorded as declared limit #2 in `AUDIT_CHARTER.md`, and it i
 | 6 | `ENGINE_VERSION.md` | the exact engine version, including one uncommitted clause whose efficacy is unevaluated |
 | 7 | `COORDINATOR.md` (worktree root) | the heartbeat contract you operate under. Short. ⚠️ on this branch it carries an approved clause that is in no other branch — `ENGINE_VERSION.md` explains it |
 | 8 | `PROTOCOL.md` (worktree root) | the canonical workflow: pre-phase 0 plus seven phases, twelve decision rules, the confidence model |
-| 9 | `examples/mpra-eqtl-discordance/README.md` | the reference example of this engine catching its own error. Not required, but it teaches the standard faster than the protocol does |
+| 9 | `examples/mpra-eqtl-discordance/CASE_RECORD.md` | the reference example of this engine catching its own error. Not required, but it teaches the standard faster than the protocol does. ⚠️ **POINTER CORRECTED 2026-12-13: this row read `README.md`, which was shortened to a case-study front door that day; the full record it describes moved to `CASE_RECORD.md`. Original cell text, preserved per rule 10: `examples/mpra-eqtl-discordance/README.md`** |
 
 **The engine is in this checkout, not somewhere else.** `PROTOCOL.md`, `COORDINATOR.md`, `agents/`, `commands/`,
 `docs/` and `templates/agent-memory/` all sit at the worktree root. You do not need to find, clone or download a
