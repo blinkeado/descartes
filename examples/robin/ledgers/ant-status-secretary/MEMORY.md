@@ -1,0 +1,12 @@
+- [Three axes rule](feedback_three_axes.md) — phase state vs finding confidence vs ant closure; never withhold a phase mark as caution
+- [Memory location](feedback_memory_location.md) — save memory in the secretary's own tracked ledger dir, not the executor's .claude tree
+- [Repo-relative paths](feedback_paths.md) - no absolute filesystem paths in tracked memory or status files
+- [Mark against a commit](feedback_mark_against_commit.md) - use git show on a named commit while passes are running
+- [Header commit tags are unreliable](feedback_header_tags.md) — derive register-vs-script order from first-appearance commits, not log header tags
+- [B4 verification method](feedback_b4_verification.md) — check register-alone/parent/byte-identity per pass via git; untracked or unresulted = untestable
+- [Open the record](feedback_open_the_record.md) — open the committed output before relaying a finding's measurement; probe controls first
+- [No committed record](feedback_no_committed_record.md) — prose-only figures are unverifiable; grep cited out_ for the quoted datum; diff out_133 per id
+- [Ruling pointer location](feedback_ruling_pointer_location.md) — check a correction pointer is in ANT_ORDER.md and in every file quoting the original claim
+- [Re-run the probe](feedback_rerun_the_probe.md) — re-run a finding's regex on its stored sentences and diff the filter; counts can be substring noise
+- [Own ledger quotes the barred figure](feedback_own_ledger_quotes_the_barred_figure.md) — print no barred digits in an absence line; control every zero with a known hit
+- [Stamp in every row](feedback_stamp_in_every_row.md) — count a declared stamp/consequence per record and per ledger file; check the registry row
