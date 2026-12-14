@@ -1,12 +1,18 @@
 # Descartes (Cartesius)
 
-**Descartes is a human-guided workflow for investigating scientific questions using existing data.** Take public data that already exists, and produce a closed, reproducible finding the original study left open, one hypothesis at a time, with every finding verified real-vs-false before it is believed.
+**Descartes is a human-guided workflow for investigating scientific questions using existing data.**
 
-Descartes draws on René Descartes’s practice of methodical doubt. We start by asking what could change our minds about a claim, including one we made ourselves. The case studies in [`examples/`](examples/) show how we put that question to work in research, what held up when we checked the evidence, and how each exercise helped us refine the method.
+Our system, Descartes, starts from the idea that if there is any truth to be found, it should withstand doubt. In *Discourse on Method*, René Descartes tried to set aside every belief he could find reason to doubt. He wanted to see what remained and whether it was firm enough to build on. [*Discourse on Method*, Part IV](https://www.gutenberg.org/files/59/59-h/59-h.htm)
+
+That question matters when we use AI in science. An AI system can misread data, draw a conclusion the analysis does not support, or cite a source that says something different. It can also present a finding as new when it had already been reported and may have been part of its training data.
+
+In the case studies, we start with claims that have already been made, including our own. We go back to the data, the calculations, and the sources. Can we recover the result? Does the interpretation follow from the measurements? If the claim is that something is new, what had already been established? This is how we use doubt as a test.
+
+Over time, we want to build a body of claims that can each be checked independently, with their evidence and limits in view. What holds up can serve as a starting point for further reasoning.
 
 The engine is four markdown files and a protocol. There is nothing to install, no service to run, and no framework to learn. The value is not the plumbing. It is the method loaded on top of it.
 
-> **Nothing is believed on the first look.** Every finding must be reproducible from a committed script, re-checked by an independent method before it is trusted, and carried with an explicit confidence. One pass always has errors; the loop exists to sort what can be believed from what cannot. An honest negative is a result, and a null is never inflated into a signal.
+> **Nothing is believed on the first look.** Every finding must be reproducible from a committed script, re-checked by an independent method before it is trusted, and carried with an explicit confidence. One pass always has errors; the loop exists to sort what can be believed from what cannot. A negative is a result, and a null is never inflated into a signal.
 
 <p align="center">
   <picture>
@@ -51,7 +57,7 @@ The loop's heartbeat is **external by design**: the executor is forbidden from s
 
 ### Why the auditor can only delete
 
-A perpetual doubter eventually runs out of honest doubt, and then the structural temptation is to **fabricate a doubt to justify the pass**, while being the worst possible judge of whether it did. An agent that can only delete never needs to invent in order to justify itself, and its failure mode (over-pruning) is the *opposite* of the executor's (fabricating). Opposite failure modes contain each other. Two doubters that share a failure mode just validate each other, which is theatre. See [`docs/ROLE_SEPARATION.md`](docs/ROLE_SEPARATION.md).
+A perpetual doubter eventually runs out of real doubt, and then the structural temptation is to **fabricate a doubt to justify the pass**, while being the worst possible judge of whether it did. An agent that can only delete never needs to invent in order to justify itself, and its failure mode (over-pruning) is the *opposite* of the executor's (fabricating). Opposite failure modes contain each other. Two doubters that share a failure mode just validate each other, which is theatre. See [`docs/ROLE_SEPARATION.md`](docs/ROLE_SEPARATION.md).
 
 ---
 

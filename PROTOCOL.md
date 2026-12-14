@@ -47,7 +47,7 @@ A single search is dangerous precisely *when it looks sufficient*, because it co
 1. **Pass 1, build (verificationist):** broad, unfiltered search to map the terrain and generate the candidate answer.
 2. **Pass 2, refute (falsificationist):** assume pass 1 is incomplete or wrong, and search deliberately to kill it: queries for guidelines, consensus, gold standards, limits, criticisms. What survives the refutation attempt is what is credible.
 
-**Honest limit:** this reduces error, it does not eliminate it. There could be a third layer. Two passes (build + attack) capture most of the error at a reasonable cost; a third is reserved for when the stakes justify it.
+**Limit:** this reduces error, it does not eliminate it. There could be a third layer. Two passes (build + attack) capture most of the error at a reasonable cost; a third is reserved for when the stakes justify it.
 
 ### Phase 1: Rationale + hypothesis
 
