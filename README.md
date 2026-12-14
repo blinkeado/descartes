@@ -28,7 +28,7 @@ The engine is four markdown files and a protocol. There is nothing to install, n
 
 Reanalysis is cheap and getting cheaper, which means the bottleneck is no longer producing a result. It is **trusting one**. An engine that generates findings quickly and cannot catch its own errors just produces plausible-looking output faster than anyone can check it.
 
-So this engine is built around the opposite objective. Its most important output so far is a **retraction**: in its first end-to-end run, the headline finding turned out to be a design artefact, and the engine is what caught it. See [`examples/mpra-eqtl-discordance`](examples/mpra-eqtl-discordance/).
+So this engine is built around the opposite objective. Its most important output so far is a **retraction**: in its first end-to-end run, the headline finding turned out to be a design artefact, and the engine is what caught it.
 
 ---
 
