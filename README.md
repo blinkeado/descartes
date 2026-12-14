@@ -28,6 +28,10 @@ So this engine is built around the opposite objective. Its most important output
 
 We use the case studies in [`examples/`](examples/) to test and improve the workflow on real research questions. Each describes what we asked, how we checked it, and what the available evidence supported or left open. Where a case has an accompanying research report, we link to it for the methods and findings.
 
+- [Case study 1 — Why do MPRA and eQTL effects disagree?](examples/mpra-eqtl-discordance/)
+- [Case study 2 — Prior classification of two reverse transcriptases examined by ART and reanalysis of repeat-array RNA abundance in phage SA1](https://doi.org/10.5281/zenodo.23655644)
+- [Case study 3 — Revisiting Robin’s findings on ABCA1 and ripasudil](https://doi.org/10.5281/zenodo.25141500)
+
 ---
 
 ## How it works
