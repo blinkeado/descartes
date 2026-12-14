@@ -2,6 +2,8 @@
 
 Robin is a multi-agent AI system developed by FutureHouse. In a study of dry age-related macular degeneration (AMD), Robin proposed enhancing phagocytosis in the retinal pigment epithelium (RPE). The researchers tested ripasudil and KL001 in cultured cells and described ABCA1 as a possible therapeutic target in their follow-up. We asked what earlier work had proposed for ABCA1 and ripasudil and whether we could recover Robin’s reported responses from the deposited measurements. [Ghareeb et al., *Nature* (2026)](https://doi.org/10.1038/s41586-026-10652-y)
 
+The full audit, with its methods and limits, is deposited as a preprint: [Revisiting Robin’s findings on ABCA1 and ripasudil, *Zenodo* (2026)](https://doi.org/10.5281/zenodo.25141500).
+
 ## What we found
 
 **Earlier therapeutic proposals.** Peters and colleagues had proposed enhancing ABCA1-mediated cholesterol efflux in the RPE for AMD. Robin cited their work in its supplementary proposal for T0901317. A 2022 RIKEN patent application listed ripasudil for use with RPE transplantation in conditions including atrophic AMD. The phagocytosis assay described in that application used Y-27632. [Peters et al. (2022)](https://doi.org/10.3390/ijms23063194) · [RIKEN patent application](https://patents.google.com/patent/WO2022009969A1/ja)
