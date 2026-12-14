@@ -2,6 +2,8 @@
 
 **Descartes is a human-guided workflow for investigating scientific questions using existing data.** Take public data that already exists, and produce a closed, reproducible finding the original study left open, one hypothesis at a time, with every finding verified real-vs-false before it is believed.
 
+Descartes draws on René Descartes’s practice of methodical doubt. We start by asking what could change our minds about a claim, including one we made ourselves. The case studies in [`examples/`](examples/) show how we put that question to work in research, what held up when we checked the evidence, and how each exercise helped us refine the method.
+
 The engine is four markdown files and a protocol. There is nothing to install, no service to run, and no framework to learn. The value is not the plumbing. It is the method loaded on top of it.
 
 > **Nothing is believed on the first look.** Every finding must be reproducible from a committed script, re-checked by an independent method before it is trusted, and carried with an explicit confidence. One pass always has errors; the loop exists to sort what can be believed from what cannot. An honest negative is a result, and a null is never inflated into a signal.
@@ -116,7 +118,9 @@ Record the exact engine commit and any project-specific instructions for each ru
 
 ---
 
-## Honest scope
+## Scope and limits
+
+Descartes uses AI agents under human direction, and these case studies were developed with AI assistance. AI systems make mistakes, and some errors can survive review. We are responsible for checking the evidence and for the conclusions we report.
 
 - **This is an orchestration pattern with a human in the loop**, not an autonomous research system. The human supplies domain judgement and decides which hypothesis is worth running.
 - **The engine finds nothing by itself.** It tests what it is given and refuses to believe the result too early. Most of its outputs are negatives, and that is the point.

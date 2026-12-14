@@ -26,7 +26,7 @@ The engine does not run in a single instance. The separation is functional, not 
 
 **Why this matters, and why it is not an implementation detail:** the role separation IS what produced the self-corrections. The executor caught the orchestrator's wrong genome build *because* it was testing against the data while the other reasoned in the abstract. A single instance doing both would have shared the blind spot across both layers. The division of labour is the mechanism that generates the receipts.
 
-**Honest scope.** A human-in-the-loop orchestration pattern and a fully autonomous engine are different things, and the difference is where the heartbeat lives. See [`COORDINATOR.md`](COORDINATOR.md) for what is automated and what is not.
+**Scope and limits.** A human-in-the-loop orchestration pattern and a fully autonomous engine are different things, and the difference is where the heartbeat lives. See [`COORDINATOR.md`](COORDINATOR.md) for what is automated and what is not.
 
 ---
 
