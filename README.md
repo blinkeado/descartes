@@ -52,7 +52,6 @@ We welcome alternative interpretations, corrections and evidence that might lead
 
 - [Case study 1 — Why do MPRA and eQTL effects disagree?](examples/mpra-eqtl-discordance/)
 - [Case study 2 — Had the SA1 and UFV_DC4 reverse transcriptases been classified together before?](https://doi.org/10.5281/zenodo.23655644)
-  We also reanalyzed public RNA sequencing data to examine how the abundance of RNA from the repeat array changed during infection by phage SA1.
 - [Case study 3 — What was previously known about ABCA1 and ripasudil, and could we reproduce Robin’s reported findings?](https://doi.org/10.5281/zenodo.25141500)
 
 ### An invitation to contribute
