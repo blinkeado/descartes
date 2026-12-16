@@ -2,17 +2,23 @@
 
 **Descartes is a human-guided workflow for investigating scientific questions using existing data.**
 
-Our system, Descartes, starts from the idea that if there is any truth to be found, it should withstand doubt. In *Discourse on Method*, René Descartes tried to set aside every belief he could find reason to doubt. He wanted to see what remained and whether it was firm enough to build on. [*Discourse on Method*, Part IV](https://www.gutenberg.org/files/59/59-h/59-h.htm)
+Descartes is a research workflow for re-examining scientific findings and exploring what else the available evidence might reveal.
 
-That question matters when we use AI in science. An AI system can misread data, draw a conclusion the analysis does not support, or cite a source that says something different. It can also present a finding as new when it had already been reported and may have been part of its training data.
+It draws inspiration from [Part IV of *Discourse on Method*](https://www.gutenberg.org/files/59/59-h/59-h.htm), in which René Descartes sought to set aside every belief he had reason to doubt. He wanted to see what remained and whether it was firm enough to build on.
 
-In the case studies, we start with claims that have already been made, including our own. We go back to the data, the calculations, and the sources. Can we recover the result? Does the interpretation follow from the measurements? If the claim is that something is new, what had already been established? This is how we use doubt as a test.
+We see this project as an exercise in both science and philosophy, in which we use doubt as a method of inquiry.
 
-Over time, we want to build a body of claims that can each be checked independently, with their evidence and limits in view. What holds up can serve as a starting point for further reasoning.
+As we increasingly use AI in scientific research, we are interested in how we might examine the findings that emerge from its use. An AI system can misinterpret data, draw conclusions beyond what the measurements support, or attribute a finding to a source that says something different. It may also present as new an observation that has already been reported.
 
-The engine is four markdown files and a protocol. There is nothing to install, no service to run, and no framework to learn. The value is not the plumbing. It is the method loaded on top of it.
+In our case studies, we revisit scientific claims, including our own. We go back to the data, the calculations and the original sources. Can we reproduce the result? Does the interpretation follow from the measurements? If a finding is presented as new, what had already been established?
 
-> **Nothing is believed on the first look.** Every finding must be reproducible from a committed script, re-checked by an independent method before it is trusted, and carried with an explicit confidence. One pass always has errors; the loop exists to sort what can be believed from what cannot. A negative is a result, and a null is never inflated into a signal.
+We also ask ourselves a question before testing each hypothesis. **What evidence would lead us to reconsider it?** We then look for that evidence.
+
+Over time, we hope to build a body of findings that others can examine independently, with the supporting evidence and its limitations available to them. These findings may, in turn, provide a starting point for further investigation.
+
+Descartes is organized around four roles defined in Markdown files and a shared research protocol.
+
+> Each finding is initially treated as provisional. Numerical results must be reproducible from committed scripts, and confirmation requires agreement with an independent method and an unsuccessful attempt to refute the finding. We record the level of confidence, the evidence supporting it and any subsequent revisions. A negative result can also be informative, particularly when it helps us understand what the available data allow us to conclude.
 
 <p align="center">
   <picture>
