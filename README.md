@@ -51,8 +51,8 @@ These exercises are not intended as authoritative assessments of the studies or 
 We welcome alternative interpretations, corrections and evidence that might lead us to reconsider our conclusions, including the methods we used to reach them.
 
 - [Case study 1 — Why do MPRA and eQTL effects disagree?](examples/mpra-eqtl-discordance/)
-- [Case study 2 — Had the SA1 and UFV_DC4 reverse transcriptases been classified together before?](https://doi.org/10.5281/zenodo.23655644)
-- [Case study 3 — What was previously known about ABCA1 and ripasudil, and could we reproduce Robin’s reported findings?](https://doi.org/10.5281/zenodo.25141500)
+- [Case study 2 — Had the SA1 and UFV_DC4 reverse transcriptases been classified together before?](examples/art-prior-art/)
+- [Case study 3 — What was previously known about ABCA1 and ripasudil, and could we reproduce Robin’s reported findings?](examples/robin/)
 
 ### An invitation to contribute
 
