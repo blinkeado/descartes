@@ -42,12 +42,26 @@ The observation remained the same. What changed was our understanding of what it
 
 ## Case studies
 
-We use these case studies to explore scientific questions with existing data and to learn how we might improve Descartes. Each case describes what we asked, how we examined the evidence and which questions remain open.
+We share these case studies as examples of how we put methodological doubt into practice and what we learn from doing so.
+
+Each investigation explores specific questions arising from published research. Our observations and interpretations are limited to the evidence we examined. We encourage readers to consult the original studies for the authors’ findings and interpretations in their full context.
+
+These exercises are not intended as authoritative assessments of the studies or the researchers whose work we revisit. We approach our own findings with the same doubt that motivated their investigation.
+
+We welcome alternative interpretations, corrections and evidence that might lead us to reconsider our conclusions, including the methods we used to reach them.
 
 - [Case study 1 — Why do MPRA and eQTL effects disagree?](examples/mpra-eqtl-discordance/)
 - [Case study 2 — Had the SA1 and UFV_DC4 reverse transcriptases been classified together before?](https://doi.org/10.5281/zenodo.23655644)
   We also reanalyzed public RNA sequencing data to examine how the abundance of RNA from the repeat array changed during infection by phage SA1.
 - [Case study 3 — What was previously known about ABCA1 and ripasudil, and could we reproduce Robin’s reported findings?](https://doi.org/10.5281/zenodo.25141500)
+
+### An invitation to contribute
+
+If you revisit one of these questions or try Descartes on a question of your own, we’d be interested in what you find. We’d especially like to hear where you reached a different conclusion or found a limitation in the workflow.
+
+You can clone the repository and commit changes locally. To maintain your own version on GitHub, you can fork the repository and push your changes to your fork. We welcome pull requests if you’d like to propose a correction or share an improvement.
+
+If you share a case study, please [record the commit you used and describe any changes you made](docs/SHARING.md) so others can see how you applied the method.
 
 ---
 
