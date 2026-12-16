@@ -1,8 +1,6 @@
 # Descartes (Cartesius)
 
-**Descartes is a human-guided workflow for investigating scientific questions using existing data.**
-
-Descartes is a research workflow for re-examining scientific findings and exploring what else the available evidence might reveal.
+**Descartes is a human-guided research workflow for re-examining scientific findings and exploring what else the available data might reveal.**
 
 It draws inspiration from [Part IV of *Discourse on Method*](https://www.gutenberg.org/files/59/59-h/59-h.htm), in which René Descartes sought to set aside every belief he had reason to doubt. He wanted to see what remained and whether it was firm enough to build on.
 
@@ -24,65 +22,78 @@ Descartes is organized around four roles defined in Markdown files and a shared 
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="docs/figures/workflow-dark.svg">
     <img src="docs/figures/workflow-light.svg" width="100%"
-         alt="The Descartes loop: a coordinator holds the clock and fires three agents. The executor runs one pass and returns a fixed handoff block, the secretary re-marks the phases on file evidence, and the doubt auditor can only kill a doubt or let it survive. The handoff decides the next tick.">
+         alt="The coordinator starts a pass and the executor reports what it found. The secretary checks the records after each pass. At regular intervals, the doubt auditor reviews the questions the executor tested. The coordinator uses the report to decide what happens next.">
   </picture>
 </p>
 
 ---
 
-## Why this exists
+## Why we developed Descartes
 
-Reanalysis is cheap and getting cheaper, which means the bottleneck is no longer producing a result. It is **trusting one**. An engine that generates findings quickly and cannot catch its own errors just produces plausible-looking output faster than anyone can check it.
+We were curious to see whether revisiting published findings with existing data could lead to new observations or alternative explanations. We were equally interested in what might happen if we applied the same scrutiny to our own conclusions.
 
-So this engine is built around the opposite objective. Its most important output so far is a **retraction**: in its first end-to-end run, the headline finding turned out to be a design artefact, and the engine is what caught it.
+In our [first case study](examples/mpra-eqtl-discordance/), we asked why two methods disagreed on the direction of the effect for 79 genetic variants. We found that 40 of those variants overlapped quantitative trait loci (QTLs) annotated for isoforms or transcripts. We initially thought this overlap might help explain some of the disagreement.
+
+We then asked how often we would see this overlap among other variants from the same library. It was [more frequent in a matched comparison group](examples/mpra-eqtl-discordance/figures/audit_ortho_null.json) (64.6%) than among the variants with discordant measurements (50.6%). We withdrew our initial interpretation.
+
+The observation remained the same. What changed was our understanding of what it could explain.
 
 ---
 
 ## Case studies
 
-We use the case studies in [`examples/`](examples/) to test and improve the workflow on real research questions. Each describes what we asked, how we checked it, and what the available evidence supported or left open. Where a case has an accompanying research report, we link to it for the methods and findings.
+We use these case studies to explore scientific questions with existing data and to learn how we might improve Descartes. Each case describes what we asked, how we examined the evidence and which questions remain open.
 
 - [Case study 1 — Why do MPRA and eQTL effects disagree?](examples/mpra-eqtl-discordance/)
-- [Case study 2 — Prior classification of two reverse transcriptases examined by ART and reanalysis of repeat-array RNA abundance in phage SA1](https://doi.org/10.5281/zenodo.23655644)
-- [Case study 3 — Revisiting Robin’s findings on ABCA1 and ripasudil](https://doi.org/10.5281/zenodo.25141500)
+- [Case study 2 — Had the SA1 and UFV_DC4 reverse transcriptases been classified together before?](https://doi.org/10.5281/zenodo.23655644)
+  We also reanalyzed public RNA sequencing data to examine how the abundance of RNA from the repeat array changed during infection by phage SA1.
+- [Case study 3 — What was previously known about ABCA1 and ripasudil, and could we reproduce Robin’s reported findings?](https://doi.org/10.5281/zenodo.25141500)
 
 ---
 
 ## How it works
 
-Four roles, deliberately separated, because **the separation is what produces the self-corrections**. A single agent doing everything shares its blind spot across every layer and has no way to see it.
+We organized Descartes around four roles with different responsibilities. The idea was to give each role an opportunity to identify problems that another might have overlooked, including problems in how we formulated a question or interpreted a result.
 
 | Role | Agent | What it does |
 |---|---|---|
-| **Executor**, *Descartes* | [`data-reuse-discovery-ant`](agents/data-reuse-discovery-ant.md) | Runs one pass per invocation: pre-registers the hypothesis, runs it from committed scripts, grades every finding with a confidence, returns a handoff block. |
-| **Doubt auditor** | [`ant-doubt-auditor`](agents/ant-doubt-auditor.md) | Judges whether each doubt the executor ran was a *real* doubt. It can only `KILL` or `SURVIVES`, and **it cannot propose anything.** |
-| **Secretary** | [`ant-status-secretary`](agents/ant-status-secretary.md) | Marks every phase ✅/⚠️/❌/⏳ against the protocol, on file evidence only. Runs nothing. |
-| **Coordinator** | [`COORDINATOR.md`](COORDINATOR.md) + [`/descartes-loop`](commands/descartes-loop.md) | Holds the clock. Fires one pass, parses the handoff, decides what runs next. |
+| **Executor**, *Descartes* | [`data-reuse-discovery-ant`](agents/data-reuse-discovery-ant.md) | Examines one hypothesis at a time, performs the analysis, revisits earlier findings and records the evidence and confidence associated with each result. |
+| **Doubt auditor** | [`ant-doubt-auditor`](agents/ant-doubt-auditor.md) | Evaluates whether the tests the executor chose could have challenged a finding. |
+| **Secretary** | [`ant-status-secretary`](agents/ant-status-secretary.md) | Checks the records against the protocol and identifies incomplete or undocumented steps. It does not run analyses or judge the findings. |
+| **Coordinator** | [`COORDINATOR.md`](COORDINATOR.md) + [`/descartes-loop`](commands/descartes-loop.md) | Starts each pass, reads the executor’s report and decides how to proceed within the scope authorized by the researcher. |
 
-The loop's heartbeat is **external by design**: the executor is forbidden from scheduling itself, so the coordinator is the only piece that sees the clock. A human firing passes by hand is a completely legitimate heartbeat.
+A researcher can coordinate the passes manually or use a scheduled session. At the end of each pass, the executor reports what it did, which assessments changed and what remains open. The secretary then checks the records. At intervals set for the project, the doubt auditor reviews the doubts raised since its last review.
 
-### Why the auditor can only delete
+### Can we also question our own doubts?
 
-A perpetual doubter eventually runs out of real doubt, and then the structural temptation is to **fabricate a doubt to justify the pass**, while being the worst possible judge of whether it did. An agent that can only delete never needs to invent in order to justify itself, and its failure mode (over-pruning) is the *opposite* of the executor's (fabricating). Opposite failure modes contain each other. Two doubters that share a failure mode just validate each other, which is theatre. See [`docs/ROLE_SEPARATION.md`](docs/ROLE_SEPARATION.md).
+As an investigation progresses, we may continue asking questions whose answers would have little bearing on our conclusions. How can we tell whether a test gave us a genuine opportunity to change our minds?
+
+In the first case study, we could have counted the same 40 variants again. That would have checked our count. To question our interpretation, we needed to ask whether the overlap was unusually frequent.
+
+We gave the [doubt auditor](docs/ROLE_SEPARATION.md) a specific task. It checks whether the executor stated in advance which outcome would change its confidence in a finding and whether the test could actually produce that outcome.
+
+The auditor can reject a doubt by identifying a specific, verifiable defect (`KILL`) or report that it found none (`SURVIVES`). It cannot propose new doubts or hypotheses. Both verdicts concern the quality of the test. The underlying finding remains open to examination.
 
 ---
 
 ## The cycle
 
-Pre-phase 0 reconnaissance, then seven phases, in [`PROTOCOL.md`](PROTOCOL.md):
+The [research protocol](PROTOCOL.md) begins with a review of existing evidence, followed by seven phases for investigating a hypothesis.
 
-| | Phase | The rule it enforces |
+| | Phase | Purpose |
 |---|---|---|
-| 0 | Reconnaissance | Search in two passes: build, then **refute**. Stand on the authors' own stated gap. |
-| 1 | Rationale + hypothesis | Freeze the mechanism and every definition *before* looking, so the hypothesis cannot be written after the result is known (HARKing). |
-| 2 | Acquisition + verification | **Test the join, not the filename.** Filenames lie. |
-| 3 | Test, model-free first | Reproduce the paper's own number as a sanity light before believing anything. |
-| 4 | Enhancement with SOTA | Verify tools against the live web, never against training memory. |
-| 5 | Self-audit + retraction | Catch and **retract** artefacts rather than reporting them. |
-| 6 | Reproducibility QC | Every number traces to a committed script; figures read their numbers from files. |
-| 7 | Close + translation | A close is positive **or** negative-diagnostic. Both are results. |
+| 0 | Reconnaissance | Review existing knowledge and identify an open question. In a second search, look for evidence that might challenge its premise. |
+| 1 | Rationale and hypothesis | Specify the hypothesis, definitions and criteria for reconsidering it before examining the results. |
+| 2 | Data acquisition and verification | Check that the data, identifiers and relationships between records correspond to those required by the analysis. |
+| 3 | Initial analysis | Reproduce a published measurement and examine the hypothesis using direct comparisons where possible. |
+| 4 | Further investigation | Check the current documentation for relevant tools and examine whether additional evidence supports or refines the interpretation. |
+| 5 | Self-audit and revision | Investigate possible artefacts and revise or withdraw findings when warranted. |
+| 6 | Reproducibility | Trace numerical results to their inputs and committed scripts, and reconstruct the analysis and figures from those inputs. |
+| 7 | Interpretation and closure | Describe what the evidence supports, what remains unresolved and what might warrant further investigation. |
 
-Findings move `SUSPECT → PLAUSIBLE → CONFIRMED` only on agreement between genuinely independent methods, and carry a flip count because a claim that has reversed four times is not the same claim as one that held ([`docs/CONFIDENCE_MODEL.md`](docs/CONFIDENCE_MODEL.md)). Doubt is aimed up a five-rung ladder, and running out of doubt at one rung means climbing, never fabricating ([`docs/DOUBT_LADDER.md`](docs/DOUBT_LADDER.md)).
+We record each finding as `SUSPECT`, `PLAUSIBLE`, `CONFIRMED` or `REFUTED`, together with the evidence and method behind that [assessment](docs/CONFIDENCE_MODEL.md). We also record how often our confidence in a finding reverses direction as the investigation progresses.
+
+We apply doubt at [five levels](docs/DOUBT_LADDER.md). We examine the numerical result, the method, the way we framed the question, the origin of the evidence and, ultimately, the way we have questioned our own findings.
 
 ---
 
@@ -95,7 +106,7 @@ cd /path/to/your/project
 /path/to/descartes/scripts/bootstrap.sh     # the nine empty ledgers
 ```
 
-Then pre-register your first ant in `ANT_REGISTRY.md` **before touching any data**, and fire the first pass. Full walkthrough in [`docs/ADOPTING.md`](docs/ADOPTING.md).
+Before examining the data, pre-register your first hypothesis in `.claude/agent-memory/data-reuse-discovery-ant/ANT_REGISTRY.md`. Then start the first pass. See the [step-by-step guide](docs/ADOPTING.md).
 
 ---
 
@@ -103,13 +114,13 @@ Then pre-register your first ant in `ANT_REGISTRY.md` **before touching any data
 
 | Path | What it holds |
 |---|---|
-| [`PROTOCOL.md`](PROTOCOL.md) | The canonical workflow: phases, decision rules, confidence model |
-| [`COORDINATOR.md`](COORDINATOR.md) | The heartbeat contract: who fires whom, what the handoff drives |
-| [`agents/`](agents/) | The three agent definitions, Descartes among them, ready to drop into `.claude/agents/` |
-| [`commands/`](commands/) | `/descartes-loop`, one coordinator tick as a slash command |
-| [`templates/`](templates/) | The nine ledgers, headed and empty |
-| [`docs/`](docs/) | Handoff spec, confidence model, doubt ladder, role separation, failure modes, adoption guide |
-| [`examples/`](examples/) | Closed end-to-end cases; the first case’s figures are reproducible from JSON |
+| [`PROTOCOL.md`](PROTOCOL.md) | Research phases, decision rules and confidence criteria |
+| [`COORDINATOR.md`](COORDINATOR.md) | How the coordinator schedules each pass and uses the executor’s report |
+| [`agents/`](agents/) | Definitions of the executor, doubt auditor and secretary |
+| [`commands/`](commands/) | The `/descartes-loop` command for one iteration of the workflow |
+| [`templates/`](templates/) | Nine templates for recording an investigation |
+| [`docs/`](docs/) | Guides to the workflow, roles, confidence assessments, potential errors and setup |
+| [`examples/`](examples/) | Case study materials, including the data used to reproduce the figures in the first case |
 | [`scripts/`](scripts/) | `install.sh`, `bootstrap.sh` |
 
 ---
@@ -124,20 +135,25 @@ Record the exact engine commit and any project-specific instructions for each ru
 
 ## Glossary
 
-**ANT** is the engine. An **ant** is one unit of its work: a single hypothesis taken end to end, pre-registered before the data is touched and closed either positive or negative-diagnostic. One ant at a time, never five half-done.
+**ANT** is the name used for the workflow in the protocol. An **ant** follows a single hypothesis from pre-registration through investigation and closure.
 
-**Descartes** is the executor's proper name, after *de omnibus dubitandum*: everything must be doubted. It is one of the four roles, not the whole engine, and the repository is named after it because doubting is what the engine is for. **Cartesius** is the Latin he published under, and the root of *Cartesian*. There is a second reading the engine earns: in Spanish, *descartes* also means **the discards**, and most of what this engine produces is the part it threw away.
+**Descartes** is the name of this project and of its executor agent. The name reflects our interest in René Descartes’ use of methodological doubt.
+
+**Cartesius** is the Latin form of Descartes’ name and the root of the term *Cartesian*.
+
+In Spanish, *descartes* also refers to what we set aside. We found the coincidence particularly fitting for a project concerned with examining which interpretations we might retain, revise or discard.
 
 ---
 
 ## Scope and limits
 
-Descartes uses AI agents under human direction, and these case studies were developed with AI assistance. AI systems make mistakes, and some errors can survive review. We are responsible for checking the evidence and for the conclusions we report.
+In our case studies, we used AI agents under human direction. As researchers, we decide which questions to pursue and how to interpret the findings. We take responsibility for checking the evidence and for the conclusions we report.
 
-- **This is an orchestration pattern with a human in the loop**, not an autonomous research system. The human supplies domain judgement and decides which hypothesis is worth running.
-- **The engine finds nothing by itself.** It tests what it is given and refuses to believe the result too early. Most of its outputs are negatives, and that is the point.
-- **Translating a verified table into a finding that means something in your field is the human's job**, not the engine's. The engine closes the loop; it does not know what the result means in your discipline.
-- **Two search passes reduce error; they do not eliminate it.** A further pass can still surface evidence, or an explanation, that the first two missed.
+Within the scope we define, the agents can carry out successive analyses, revisit earlier findings, identify inconsistencies and pursue questions that emerge during the investigation.
+
+AI systems can make mistakes, and some errors may survive repeated examination. Two searches may miss the same source, and different methods of checking a finding may share an assumption that goes unexamined.
+
+Our case studies illustrate how we have used Descartes and what we have learned from doing so. Whether this approach improves the reliability or efficiency of scientific discovery remains an open question.
 
 ## License
 
